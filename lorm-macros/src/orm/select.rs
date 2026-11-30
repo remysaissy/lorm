@@ -118,13 +118,13 @@ pub fn generate_select(
     let with_initial_where_prefix = format!("SELECT {select_columns} from {table_name} WHERE ");
 
     Ok(quote! {
-        #struct_visibility trait #trait_ident<#lifetime> {
-            fn select() -> #builder_struct_ident<#lifetime>;
+        #struct_visibility trait #trait_ident {
+            fn select() -> #builder_struct_ident;
         }
 
         #[automatically_derived]
-        impl<#lifetime> #trait_ident<#lifetime> for #struct_name {
-            fn select() -> #builder_struct_ident<#lifetime> {
+        impl #trait_ident for #struct_name {
+            fn select() -> #builder_struct_ident {
                 let builder = sqlx::QueryBuilder::new(#select_base);
                 #builder_struct_ident {
                     builder,
@@ -139,8 +139,8 @@ pub fn generate_select(
             }
         }
 
-        #struct_visibility struct #builder_struct_ident<#lifetime> {
-            builder: sqlx::QueryBuilder<#lifetime, #database_type>,
+        #struct_visibility struct #builder_struct_ident {
+            builder: sqlx::QueryBuilder<#database_type>,
             all_columns: Vec<String>,
             grouped_columns: Vec<String>,
             is_where: bool,
@@ -151,7 +151,7 @@ pub fn generate_select(
         }
 
         #[automatically_derived]
-        impl<#lifetime> #builder_struct_ident<#lifetime> {
+        impl<#lifetime> #builder_struct_ident {
             #struct_visibility fn with_initial_where<T>(fk_col: &str, value: T) -> Self
             where
                 T: sqlx::Encode<#lifetime, #database_type> + sqlx::Type<#database_type> + Send + #lifetime,

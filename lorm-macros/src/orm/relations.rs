@@ -19,8 +19,8 @@ pub(crate) struct RelationInfo {
 /// Generate `belongs_to` relation methods for the given model.
 ///
 /// For each `belongs_to` relation on the model, emits a method like:
-/// - Non-nullable FK:  `pub fn user(&self) -> UserSelectBuilder<'_>`
-/// - Nullable FK:      `pub fn user(&self) -> Option<UserSelectBuilder<'_>>`
+/// - Non-nullable FK:  `pub fn user(&self) -> UserSelectBuilder`
+/// - Nullable FK:      `pub fn user(&self) -> Option<UserSelectBuilder>`
 pub(crate) fn generate_belongs_to(model: &OrmModel) -> TokenStream {
     let struct_name = model.struct_name;
     let mut impl_tokens = TokenStream::new();
@@ -75,13 +75,13 @@ pub(crate) fn generate_belongs_to(model: &OrmModel) -> TokenStream {
         let is_nullable = is_option_wrapped(&fk_col.ty);
         let method_tokens = if is_nullable {
             quote! {
-                pub fn #method_ident(&self) -> Option<#builder_tokens<'_>> {
+                pub fn #method_ident(&self) -> Option<#builder_tokens> {
                     self.#fk_field_ident.as_ref().map(|v| #builder_tokens::with_initial_where("id", v))
                 }
             }
         } else {
             quote! {
-                pub fn #method_ident(&self) -> #builder_tokens<'_> {
+                pub fn #method_ident(&self) -> #builder_tokens {
                     #builder_tokens::with_initial_where("id", &self.#fk_field_ident)
                 }
             }
@@ -178,7 +178,7 @@ pub(crate) fn generate_has_relations(model: &OrmModel) -> TokenStream {
         };
 
         impl_tokens.extend(quote! {
-            pub fn #method_ident(&self) -> #builder_tokens<'_> {
+            pub fn #method_ident(&self) -> #builder_tokens {
                 #builder_tokens::with_initial_where(#fk_col, #pk_access)
             }
         });
