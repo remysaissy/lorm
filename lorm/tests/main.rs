@@ -478,7 +478,7 @@ pub async fn get_pool() -> Result<Pool> {
     for path in entries {
         let bytes = fs::read(&path).await?;
         let content = String::from_utf8(bytes)?;
-        pool.execute(content.as_str()).await?;
+        pool.execute(sqlx::AssertSqlSafe(content)).await?;
     }
     Ok(pool)
 }
@@ -491,7 +491,9 @@ pub async fn get_pool() -> Result<Pool> {
     let db_name = format!("lorm_test_{}", Uuid::new_v4().simple());
     let admin_pool = Pool::connect(&base_url).await?;
     admin_pool
-        .execute(format!("CREATE DATABASE \"{db_name}\"").as_str())
+        .execute(sqlx::AssertSqlSafe(format!(
+            "CREATE DATABASE \"{db_name}\""
+        )))
         .await?;
     admin_pool.close().await;
 
@@ -511,7 +513,7 @@ pub async fn get_pool() -> Result<Pool> {
     for path in entries {
         let bytes = fs::read(&path).await?;
         let content = String::from_utf8(bytes)?;
-        pool.execute(content.as_str()).await?;
+        pool.execute(sqlx::AssertSqlSafe(content)).await?;
     }
     Ok(pool)
 }
@@ -526,10 +528,12 @@ pub async fn get_pool() -> Result<Pool> {
     let db_name = format!("lorm_test_{}", Uuid::new_v4().simple());
     let admin_pool = Pool::connect(&admin_url).await?;
     admin_pool
-        .execute(format!("CREATE DATABASE `{db_name}`").as_str())
+        .execute(sqlx::AssertSqlSafe(format!("CREATE DATABASE `{db_name}`")))
         .await?;
     admin_pool
-        .execute(format!("GRANT ALL PRIVILEGES ON `{db_name}`.* TO 'lorm'@'%'").as_str())
+        .execute(sqlx::AssertSqlSafe(format!(
+            "GRANT ALL PRIVILEGES ON `{db_name}`.* TO 'lorm'@'%'"
+        )))
         .await?;
     admin_pool.close().await;
 
@@ -549,7 +553,7 @@ pub async fn get_pool() -> Result<Pool> {
     for path in entries {
         let bytes = fs::read(&path).await?;
         let content = String::from_utf8(bytes)?;
-        pool.execute(content.as_str()).await?;
+        pool.execute(sqlx::AssertSqlSafe(content)).await?;
     }
     Ok(pool)
 }

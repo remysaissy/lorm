@@ -22,7 +22,7 @@ Add Lorm to your `Cargo.toml`:
 ```toml
 [dependencies]
 lorm = "0.2"
-sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite"] }
+sqlx = { version = "0.9", features = ["runtime-tokio", "sqlite"] }
 tokio = { version = "1", features = ["full"] }
 uuid = { version = "1", features = ["v4"] }
 chrono = "0.4"
@@ -33,11 +33,11 @@ To use a different database backend, change **both** the `lorm` and `sqlx` featu
 ```toml
 # PostgreSQL
 lorm = { version = "0.2", default-features = false, features = ["postgres"] }
-sqlx = { version = "0.8", features = ["runtime-tokio", "postgres"] }
+sqlx = { version = "0.9", features = ["runtime-tokio", "postgres"] }
 
 # MySQL / MariaDB
 lorm = { version = "0.2", default-features = false, features = ["mysql"] }
-sqlx = { version = "0.8", features = ["runtime-tokio", "mysql"] }
+sqlx = { version = "0.9", features = ["runtime-tokio", "mysql"] }
 ```
 
 ### Supported Databases
