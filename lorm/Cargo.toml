@@ -29,7 +29,7 @@ thiserror = { workspace = true, features = ["std"] }
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
-sqlx = { workspace = true, features = ["runtime-tokio", "chrono", "derive", "uuid", "migrate", "json"] }
+sqlx = { workspace = true, features = ["runtime-tokio", "tls-rustls", "chrono", "derive", "uuid", "migrate", "json"] }
 chrono = { workspace = true, features = ["std", "serde"] }
 uuid = { workspace = true, features = ["std", "serde", "v4"] }
 fake = { workspace = true }
