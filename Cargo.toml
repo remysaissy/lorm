@@ -27,7 +27,7 @@ thiserror = { version = "2.0", default-features = false }
 chrono = { version = "0.4", default-features = false }
 uuid = { version = "1.19", default-features = false }
 serde = { version = "1.0", default-features = false }
-syn = { version = "2.0", default-features = false }
+syn = { version = "3", default-features = false }
 quote = { version = "1.0", default-features = false }
 heck = { version = "0.5", default-features = false }
 pluralizer = { version = "0.5", default-features = false }
