@@ -5,4 +5,20 @@ error[E0283]: type annotations needed
   |                                          ^^^^^^ cannot infer type
   |
   = note: the type must implement `Default`
+  = note: the type must also implement `sqlx::Encode<'_, Sqlite>`
+  = note: the type must also implement `sqlx::Type<Sqlite>`
+note: required by a bound in `QueryAs::<'q, DB, O, <DB as sqlx::Database>::Arguments<'q>>::bind`
+ --> $CARGO/sqlx-core-$VERSION/src/query_as.rs
+  |
+  | impl<'q, DB: Database, O> QueryAs<'q, DB, O, <DB as Database>::Arguments<'q>> {
+...
+  |     pub fn bind<T: 'q + Encode<'q, DB> + Type<DB>>(mut self, value: T) -> Self {
+  |                         ^^^^^^^^^^^^^^ required by this bound in `QueryAs::<'q, DB, O, <DB as Database>::Arguments<'q>>::bind`
+note: required by a bound in `QueryAs::<'q, DB, O, <DB as sqlx::Database>::Arguments<'q>>::bind`
+ --> $CARGO/sqlx-core-$VERSION/src/query_as.rs
+  |
+  | impl<'q, DB: Database, O> QueryAs<'q, DB, O, <DB as Database>::Arguments<'q>> {
+...
+  |     pub fn bind<T: 'q + Encode<'q, DB> + Type<DB>>(mut self, value: T) -> Self {
+  |                                          ^^^^^^^^ required by this bound in `QueryAs::<'q, DB, O, <DB as Database>::Arguments<'q>>::bind`
   = note: this error originates in the derive macro `ToLOrm` (in Nightly builds, run with -Z macro-backtrace for more info)
